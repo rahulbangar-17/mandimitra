@@ -8,7 +8,7 @@
       const apiDot = document.getElementById('apiDot');
       const apiStatus = document.getElementById('apiStatus');
       const localApi = ['localhost', '127.0.0.1'].includes(window.location.hostname) ? 'http://127.0.0.1:8000' : '';
-     const apiBase = 'https://mandimitra2-3wdcbjgns-the-innovators13.vercel.app';
+      const apiBase = 'https://mandimitra2-3wdcbjgns-the-innovators13.vercel.app';
       const cropLabels = { tomato: 'Tomato', paddy: 'Paddy', chilli: 'Chilli', cotton: 'Cotton', maize: 'Maize' };
       const money = value => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(value) || 0);
       const moneyExact = value => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(Number(value) || 0);
