@@ -114,8 +114,22 @@
         setLoading(true);
         notice.className = 'notice';
         try {
-          const response = await fetch(`${apiBase}/api/recommendations?${params.toString()}`, { headers: { Accept: 'application/json' } });
-          const data = await response.json().catch(() => ({}));
+          const response = await fetch(
+  `${apiBase}/api/recommendations?${params.toString()}`,
+  { headers: { Accept: 'application/json' } }
+);
+
+const responseText = await response.text();
+let data = {};
+
+try {
+  data = JSON.parse(responseText);
+} catch {
+  console.error('Backend returned non-JSON:', responseText);
+}
+
+console.log('API status:', response.status);
+console.log('API response:', data);
           if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
           if (!Array.isArray(data.markets) || data.markets.length === 0) throw new Error('No market prices are available for this crop yet.');
           apiDot.classList.add('online'); apiStatus.textContent = 'Price service connected';
