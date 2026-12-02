@@ -393,7 +393,9 @@ _local_origins = [
 ]
 
 _production_origins = [
-     "https://mandimitra2.vercel.app",
+    "https://mandimitra2.vercel.app",
+    "https://mandimitra2-780a93j1d-the-innovators13.vercel.app",
+
 ]
 
 app.add_middleware(
