@@ -384,12 +384,26 @@ _configured_origins = [
     for origin in os.getenv("CORS_ORIGINS", "").split(",")
     if origin.strip()
 ]
-_local_origins = ["http://localhost:5500", "http://127.0.0.1:5500", "http://localhost:8000", "http://127.0.0.1:8000"]
+
+_local_origins = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+
+_production_origins = [
+    "https://mandimitra2-780a93j1d-the-innovators13.vercel.app",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=list(dict.fromkeys(_local_origins + _configured_origins)),
+    allow_origins=list(dict.fromkeys(
+        _local_origins + _production_origins + _configured_origins
+    )),
     allow_methods=["GET", "OPTIONS"],
     allow_headers=["*"],
+)
 )
 
 
