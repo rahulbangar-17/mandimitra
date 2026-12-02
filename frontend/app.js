@@ -1,231 +1,69 @@
-const translations = {
-  en: {tagline:"Your crop. Your best market.",language:"Language",eyebrow:"A clearer way to choose a mandi",headline:"Know what you’ll keep<br>after the truck leaves.",intro:"Compare nearby market prices after estimated transport cost, then check the recent price direction.",detailsTitle:"Your harvest details",detailsHelp:"A quick estimate, made for your journey.",cropLabel:"What are you selling?",quantityLabel:"How much?",locationLabel:"Your village or district",transportLabel:"Transport cost estimate",voice:"Speak details",distanceNote:"Distance is estimated from district centres; actual road distance can vary.",compare:"Compare mandis",rankedEyebrow:"YOUR MARKETS",rankedTitle:"Best net return first",refresh:"Refresh prices",limitation:"Estimates use modal prices and your transport-cost assumption. Mandi fees, quality grades and actual route costs can change the amount you receive.",empty:"Enter your crop and location to see which nearby mandi may leave you with more.",footer:"Made for farmers, with open price data.",official:"Official prices are cached from data.gov.in. Check the arrival date on each market card.",best:"Best estimated return for",net:"Estimated net for your harvest",gross:"Gross value",transport:"Transport estimate",modal:"Modal price / qtl",trend:"Recent trend",rank:"NET RETURN",first:"BEST MATCH",asof:"Price date",rising:"Rising",falling:"Falling",steady:"Fairly steady",insufficient:"Not enough history",loading:"Finding your best markets…",refreshing:"Checking data.gov.in…",noKey:"Official prices could not be loaded. Sample data remains available.",refreshOk:"Official price cache refreshed.",refreshZero:"No official rows were loaded. Check the connection or add a personal API key.",listening:"Listening… say crop, quantity and village",voiceUnsupported:"Voice input is not supported in this browser.",voiceError:"Could not hear that. Try again or type the details.",resultError:"Could not load prices. Check the location and try again.",sourceDemo:"SAMPLE PRICES",sourceOfficial:"AGMARKNET",perQtl:"per quintal",km:"km est.",sellHint:"The trend is only a recent guide, not a price promise."},
-  te: {tagline:"మీ పంటకు మంచి మార్కెట్",language:"భాష",eyebrow:"మార్కెట్ ఎంచుకోవడం సులభం",headline:"రవాణా ఖర్చు తీసేసి<br>మీకు మిగిలేదెంతో తెలుసుకోండి.",intro:"రవాణా అంచనా ఖర్చు తర్వాత మార్కెట్ ధరలను పోల్చండి. ఇటీవలి ధరల దిశను కూడా చూడండి.",detailsTitle:"మీ పంట వివరాలు",detailsHelp:"మీ ప్రయాణానికి సరిపోయే త్వరిత అంచనా.",cropLabel:"ఏ పంట అమ్ముతున్నారు?",quantityLabel:"ఎంత పరిమాణం?",locationLabel:"మీ గ్రామం లేదా జిల్లా",transportLabel:"రవాణా ఖర్చు అంచనా",voice:"మాట్లాడి చెప్పండి",distanceNote:"జిల్లా కేంద్రాల ఆధారంగా దూరం అంచనా. రహదారి దూరం మారవచ్చు.",compare:"మార్కెట్లను పోల్చండి",rankedEyebrow:"మీ మార్కెట్లు",rankedTitle:"ఎక్కువ నికర ఆదాయం ముందుగా",refresh:"ధరలను నవీకరించు",limitation:"అంచనాలో మోడల్ ధర, మీరు ఇచ్చిన రవాణా ఖర్చు మాత్రమే ఉన్నాయి. మార్కెట్ ఫీజులు, నాణ్యత, నిజమైన రవాణా ఖర్చు మారవచ్చు.",empty:"మీ పంట, ప్రాంతం ఎంచుకుని ఏ మార్కెట్లో ఎక్కువ మిగులుతుందో చూడండి.",footer:"రైతుల కోసం, బహిరంగ ధరల సమాచారంతో.",official:"data.gov.in నుంచి అధికారిక ధరలు నిల్వయ్యాయి. ప్రతి మార్కెట్ ధర తేదీని చూడండి.",best:"అత్యుత్తమ అంచనా ఆదాయం",net:"మీ పంటకు అంచనా నికర ఆదాయం",gross:"మొత్తం విలువ",transport:"రవాణా అంచనా",modal:"మోడల్ ధర / క్వింటాల్",trend:"ఇటీవలి ధోరణి",rank:"నికర ఆదాయం",first:"మంచి ఎంపిక",asof:"ధర తేదీ",rising:"పెరుగుతోంది",falling:"తగ్గుతోంది",steady:"స్థిరంగా ఉంది",insufficient:"సరిపడా చరిత్ర లేదు",loading:"మంచి మార్కెట్లు చూస్తున్నాం…",refreshing:"ధరలను చూస్తున్నాం…",noKey:"data.gov.in API కీ లేదు. నమూనా ధరలు చూపిస్తున్నాం.",refreshOk:"అధికారిక ధరలు నవీకరించబడ్డాయి.",refreshZero:"అధికారిక ధరలు రాలేదు. API కీ లేదా అనుమతులను చూడండి.",listening:"వింటున్నాం… పంట, పరిమాణం, గ్రామం చెప్పండి",voiceUnsupported:"ఈ బ్రౌజర్‌లో వాయిస్ సదుపాయం లేదు.",voiceError:"వినలేకపోయాం. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.",resultError:"ధరలు రాలేదు. ప్రాంతాన్ని చూసి మళ్లీ ప్రయత్నించండి.",resultDemo:"నమూనా",sourceDemo:"నమూనా ధరలు",sourceOfficial:"AGMARKNET",perQtl:"క్వింటాల్‌కు",km:"కి.మీ. అంచనా",sellHint:"ధోరణి ఒక సూచన మాత్రమే; ధరకు హామీ కాదు."},
-  hi: {tagline:"आपकी फसल, आपके लिए सही मंडी",language:"भाषा",eyebrow:"मंडी चुनना अब आसान",headline:"ट्रक का खर्च घटाकर<br>आपके पास कितना बचेगा जानें।",intro:"ढुलाई के अनुमानित खर्च के बाद पास की मंडियों के भाव की तुलना करें और हाल का रुझान देखें।",detailsTitle:"आपकी फसल का विवरण",detailsHelp:"आपके सफर के हिसाब से एक आसान अनुमान।",cropLabel:"आप क्या बेच रहे हैं?",quantityLabel:"कितनी मात्रा?",locationLabel:"आपका गाँव या ज़िला",transportLabel:"ढुलाई खर्च का अनुमान",voice:"बोलकर बताएं",distanceNote:"दूरी ज़िला केंद्रों से अनुमानित है; सड़क की दूरी अलग हो सकती है।",compare:"मंडियों की तुलना करें",rankedEyebrow:"आपकी मंडियां",rankedTitle:"सबसे अच्छा शुद्ध लाभ पहले",refresh:"भाव ताज़ा करें",limitation:"अनुमान में मॉडल भाव और आपका ढुलाई खर्च शामिल है। मंडी शुल्क, गुणवत्ता और असली रास्ते का खर्च बदल सकते हैं।",empty:"अपनी फसल और जगह डालें और देखें किस मंडी में ज़्यादा बचेगा।",footer:"किसानों के लिए, खुले भाव के डेटा के साथ।",official:"data.gov.in के आधिकारिक भाव कैश किए गए हैं। हर मंडी की भाव तारीख देखें।",best:"सबसे अच्छा अनुमानित लाभ",net:"आपकी फसल का अनुमानित शुद्ध लाभ",gross:"कुल कीमत",transport:"ढुलाई का अनुमान",modal:"मॉडल भाव / क्विंटल",trend:"हाल का रुझान",rank:"शुद्ध लाभ",first:"सबसे अच्छा विकल्प",asof:"भाव की तारीख",rising:"बढ़ रहा है",falling:"घट रहा है",steady:"लगभग स्थिर",insufficient:"इतिहास कम है",loading:"अच्छी मंडियां देख रहे हैं…",refreshing:"भाव देख रहे हैं…",noKey:"अभी आधिकारिक भाव नहीं आए। नमूना भाव उपलब्ध हैं।",refreshOk:"आधिकारिक भाव कैश ताज़ा हुआ।",refreshZero:"आधिकारिक भाव नहीं आए। API key या एक्सेस देखें।",listening:"सुन रहे हैं… फसल, मात्रा और गाँव बताएं",voiceUnsupported:"इस ब्राउज़र में आवाज़ की सुविधा नहीं है।",voiceError:"सुन नहीं पाए। फिर से बोलें या टाइप करें।",resultError:"भाव नहीं मिले। जगह जाँचकर फिर कोशिश करें।",sourceDemo:"नमूना भाव",sourceOfficial:"AGMARKNET",perQtl:"प्रति क्विंटल",km:"कि.मी. अनुमान",sellHint:"रुझान केवल संकेत है; भाव की गारंटी नहीं।"}
+if (!Auth.token) location.href = "login.html";
+let opts, hist = [];
+const cname = (c) => (L === "en" ? c[0].toUpperCase() + c.slice(1) : (CROPNAMES[c] || {})[L] || c);
+const money = (n) => "₹" + Number(n).toLocaleString("en-IN");
+
+function logout() { Auth.clear(); location.href = "login.html"; }
+function fail(e) { if (e.status === 401) return logout(); $("err").textContent = e.message; }
+
+function fillCrops() {
+  const cur = $("crop").value;
+  $("crop").innerHTML = opts.crops.map((c) => `<option value="${c}">${cname(c)}</option>`).join("");
+  $("crop").value = cur || opts.crops[0];
+}
+function renderHistory() {
+  const t = T();
+  $("hist").innerHTML = hist.length ? hist.map((h, i) =>
+    `<li data-i="${i}" tabindex="0"><span>${cname(h.crop)} · ${h.qty}q · ${h.location}</span><strong>${h.best} ${money(h.net)}</strong></li>`).join("")
+    : `<li style="cursor:default">${t.norecent}</li>`;
+}
+function onLang() {
+  $("hello").textContent = `${T().hello}, ${Auth.user.name}`;
+  fillCrops(); renderHistory(); $("out").innerHTML = "";
+}
+function spark(h) {
+  const mn = Math.min(...h), mx = Math.max(...h), w = 300, ht = 36;
+  const p = h.map((v, i) => `${((i / (h.length - 1)) * w).toFixed(1)},${(ht - 2 - ((v - mn) / (mx - mn || 1)) * (ht - 4)).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${w} ${ht}" preserveAspectRatio="none" role="img" aria-label="14-day price trend"><polyline points="${p}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
+}
+
+async function run(e) {
+  if (e) e.preventDefault();
+  $("err").textContent = ""; const t = T();
+  const q = new URLSearchParams({ crop: $("crop").value, qty: $("qty").value, location: $("loc").value, rate: $("rate").value, fee: $("fee").value });
+  try {
+    const d = await api("/api/advice?" + q), best = d.results[0];
+    $("out").innerHTML = `<div class="banner"><b>${money(best.net)}</b><div>${t.beat(d.gain_vs_nearest, d.nearest, best.mandi)}</div></div>` +
+      d.results.slice(0, 6).map((m, i) => `<div class="card ${i ? "" : "best"}"><div class="top"><strong>${m.mandi}${i ? "" : " · " + t.best}</strong><span class="net">${money(m.net)}</span></div>
+      <div class="meta">₹${m.price}/q · ${m.km} ${t.km} · −${money(m.transport)} transport · −${money(m.fee)} fee</div>
+      <div><span class="tag ${m.signal}">${t[m.signal]} (${m.change_pct > 0 ? "+" : ""}${m.change_pct}%)</span></div>${spark(m.history)}</div>`).join("");
+    hist = await api("/api/history"); renderHistory();
+  } catch (er) { fail(er); }
+}
+
+$("f").addEventListener("submit", run);
+$("logout").onclick = logout;
+$("hist").onclick = (e) => {
+  const li = e.target.closest("li[data-i]"); if (!li) return;
+  const h = hist[li.dataset.i]; $("crop").value = h.crop; $("qty").value = h.qty; $("loc").value = h.location; run();
+};
+$("mic").onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert("Voice input not supported in this browser (try Chrome).");
+  const r = new SR(); r.lang = { en: "en-IN", te: "te-IN", hi: "hi-IN" }[L];
+  r.onresult = (ev) => {
+    const s = ev.results[0][0].transcript.toLowerCase();
+    const hit = opts.crops.find((c) => s.includes(c) || Object.values(CROPNAMES[c] || {}).some((n) => s.includes(n)));
+    if (hit) { $("crop").value = hit; run(); } else alert("Heard: " + s);
+  }; r.start();
 };
 
-
-let currentLanguage = "en";
-let lastResult = null;
-const $ = (id) => document.getElementById(id);
-const fmtMoney = (value) => new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(value);
-const t = (key) => translations[currentLanguage][key] || translations.en[key] || key;
-
-function setLanguage(language) {
-  currentLanguage = translations[language] ? language : "en";
-  document.documentElement.lang = currentLanguage === "te" ? "te" : currentLanguage === "hi" ? "hi" : "en";
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    const value = translations[currentLanguage][node.dataset.i18n];
-    if (value) node.innerHTML = value;
-  });
-  if (lastResult) renderResults(lastResult);
-}
-
-async function loadLocations() {
+(async () => {
   try {
-    const response = await fetch("/api/locations");
-    const locations = await response.json();
-    const select = $("location"); const selected = select.value; [...locations].sort((a, b) => a.name.localeCompare(b.name)).forEach((item) => { if (!Array.from(select.options).some((option) => option.value === item.name)) select.add(new Option(`${item.district} · ${item.state}`, item.name)); }); if (Array.from(select.options).some((option) => option.value === selected)) select.value = selected;
-  } catch (_) { /* The default Medchal value still works if this list cannot load. */ }
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
-}
-
-function trendMarkup(item) {
-  const direction = item.trend.direction;
-  const label = direction === "rising" ? t("rising") : direction === "falling" ? t("falling") : direction === "steady" ? t("steady") : t("insufficient");
-  const arrow = direction === "rising" ? "↗" : direction === "falling" ? "↘" : direction === "steady" ? "→" : "·";
-  const change = item.trend.change_pct == null ? "" : ` ${Math.abs(item.trend.change_pct).toFixed(1)}%`;
-  return `<span class="trend-pill ${direction}">${arrow} ${label}${change}</span>`;
-}
-
-function renderResults(data) {
-  lastResult = data;
-  const sourceBadge = $("data-source");
-  sourceBadge.textContent = data.source === "demo" ? t("sourceDemo") : t("sourceOfficial");
-  sourceBadge.classList.toggle("flat", data.source === "demo");
-  sourceBadge.classList.toggle("up", data.source !== "demo");
-  sourceBadge.hidden = false;
-  const best = data.recommendations[0];
-  const summaryTitle = `${t("best")} · ${escapeHtml(best.mandi)}`;
-  $("summary").innerHTML = `<div class="signal-icon">${data.signal.code === "rising" ? "↗" : data.signal.code === "falling" ? "↘" : "₹"}</div><div class="summary-copy"><p class="summary-label">${t("best")}</p><h3>${summaryTitle}</h3><p>${escapeHtml(data.signal.text)} ${t("sellHint")}</p></div>`;
-  $("market-list").innerHTML = data.recommendations.map((item, index) => `
-    <article class="market-card ${index === 0 ? "best" : ""}">
-      <div class="market-name"><span class="market-rank">${index === 0 ? "★" : String(index + 1).padStart(2, "0")}</span><div><h3>${escapeHtml(item.mandi)}${index === 0 ? ` <span class="trend-pill up">${t("first")}</span>` : ""}</h3><p>${escapeHtml(item.district)}, ${escapeHtml(item.state)} · ${item.distance_km} ${t("km")}</p></div></div>
-      <div class="market-metric price"><span>${t("modal")}</span><strong>${fmtMoney(item.modal_price)}</strong></div>
-      <div class="market-metric trend-metric"><span>${t("trend")}</span>${trendMarkup(item)}</div>
-      <div class="net-metric"><span class="summary-label">${t("rank")}</span><strong>${fmtMoney(item.net_total)}</strong><small>${fmtMoney(item.transport_cost)} ${t("transport").toLowerCase()} · ${t("asof")} ${escapeHtml(item.price_date)}</small></div>
-    </article>`).join("");
-  $("results").hidden = false;
-  $("empty-state").hidden = true;
-}
-
-function showError(message) {
-  const box = $("error-box");
-  box.textContent = message;
-  box.hidden = false;
-}
-
-function hideError() { $("error-box").hidden = true; }
-
-async function compare(event) {
-  event.preventDefault();
-  hideError();
-  const button = $("submit-button");
-  const old = button.innerHTML;
-  button.disabled = true;
-  button.querySelector("span:first-child").textContent = t("loading");
-  const params = new URLSearchParams({crop:$("crop").value, quantity:$("quantity").value, location:$("location").value.trim(), transport_rate:$("transport-rate").value});
-  try {
-    const response = await fetch(`/api/recommendations?${params}`);
-    const body = await response.json();
-    if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : body.detail?.message || t("resultError"));
-    renderResults(body);
-  } catch (error) { showError(error.message || t("resultError")); }
-  finally { button.disabled = false; button.innerHTML = old; }
-}
-
-async function refreshPrices() {
-  const button = $("refresh-button");
-  const old = button.innerHTML;
-  button.disabled = true;
-  button.innerHTML = `↻ ${t("refreshing")}`;
-  try {
-    const response = await fetch("/api/refresh", {method:"POST"});
-    const body = await response.json();
-    showToast(body.updated > 0 ? t("refreshOk") : (body.message.includes("No data.gov.in API key") ? t("noKey") : t("refreshZero")));
-    if (lastResult) await compare(new Event("submit"));
-  } catch (_) { showToast(t("refreshZero")); }
-  finally { button.disabled = false; button.innerHTML = old; }
-}
-
-function showToast(message) {
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.hidden = false;
-  window.setTimeout(() => { toast.hidden = true; }, 3600);
-}
-
-function startVoice() {
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Recognition) { showToast(t("voiceUnsupported")); return; }
-  const recognition = new Recognition();
-  recognition.lang = currentLanguage === "te" ? "te-IN" : currentLanguage === "hi" ? "hi-IN" : "en-IN";
-  recognition.interimResults = false;
-  const button = $("voice-button");
-  button.classList.add("listening");
-  button.querySelector("span:last-child").textContent = t("listening");
-  recognition.onresult = (event) => {
-    const spoken = event.results[0][0].transcript.toLowerCase();
-    const cropHints = [
-      ["tomato", "టమాట", "टमाटर", "tomato"], ["onion", "ఉల్లిపాయ", "ఉల్లిగడ్డ", "प्याज", "प्याज़"],
-      ["green_chilli", "పచ్చిమిర్చి", "మిర్చి", "हरी मिर्च", "green chilli", "green chili"],
-      ["paddy", "వరి", "धान", "paddy", "rice"], ["maize", "మొక్కజొన్న", "मक्का", "maize", "corn"],      ["groundnut", "వేరుశెనగ", "मूंगफली", "groundnut", "peanut"], ["turmeric", "పసుపు", "हल्दी", "turmeric"],
-      ["cotton", "పత్తి", "कपास", "cotton"], ["red_chilli", "ఎండుమిర్చి", "लाल मिर्च", "red chilli", "red chili"],
-      ["red_gram", "కంది", "अरहर", "red gram", "arhar"], ["green_gram", "పెసలు", "मूंग", "green gram", "moong"],
-      ["black_gram", "మినుములు", "उड़द", "black gram", "urad"], ["soybean", "సోయాబీన్", "सोयाबीन", "soybean", "soyabean"],
-      ["jowar", "జొన్న", "ज्वार", "jowar", "sorghum"], ["bajra", "సజ్జలు", "बाजरा", "bajra", "pearl millet"],
-      ["castor", "ఆముదం", "अरंडी", "castor"], ["sesame", "నువ్వులు", "तिल", "sesame", "gingelly", "til"],
-      ["sunflower", "పొద్దుతిరుగుడు", "सूरजमुखी", "sunflower"], ["bengal_gram", "శనగలు", "चना", "bengal gram", "chana"],
-      ["banana", "అరటి", "केला", "banana"], ["mango", "మామిడి", "आम", "mango"], ["potato", "బంగాళాదుంప", "आलू", "potato"]
-    ];
-    for (const [id, ...hints] of cropHints) if (hints.some((word) => spoken.includes(word))) { $("crop").value = id; break; }
-    const digitText = spoken.replace(/[०-९]/g, (ch) => String("०१२३४५६७८९".indexOf(ch))).replace(/[౦-౯]/g, (ch) => String("౦౧౨౩౪౫౬౭౮౯".indexOf(ch)));
-    const quantityMatch = digitText.match(/\b(\d+(?:\.\d+)?)\b/);
-    if (quantityMatch) $("quantity").value = quantityMatch[1];
-    else {
-      const numberWords = [["twenty five", "ఇరవై ఐదు", "पच्चीस", 25], ["twenty", "ఇరవై", "बीस", 20], ["fifteen", "పదిహేను", "पंद्रह", 15], ["ten", "పది", "दस", 10], ["five", "ఐదు", "पाँच", 5], ["వంద", "सौ", "hundred", 100]];
-      const spokenAmount = numberWords.find((item) => item.slice(0, 3).some((word) => spoken.includes(word)));
-      if (spokenAmount) $("quantity").value = spokenAmount[3];
-    }
-    const locationTerms = [      ["Medchal-Malkajgiri", "మెద్చల్", "मेडचल", "Medchal"], ["Hyderabad", "హైదరాబాద్", "हैदराबाद"], ["Rangareddy", "రంగారెడ్డి", "रंगारेड्डी"],
-      ["Siddipet", "సిద్దిపేట", "सिद्दीपेट"], ["Karimnagar", "కరీంనగర్", "करीमनगर"], ["Warangal", "వరంగల్", "वारंगल"],
-      ["Nalgonda", "నల్గొండ", "नलगोंडा"], ["Khammam", "ఖమ్మం", "खम्मम"], ["Nizamabad", "నిజామాబాద్", "निजामाबाद"],
-      ["Adilabad", "ఆదిలాబాద్", "आदिलाबाद"], ["Bhadradri Kothagudem", "భద్రాద్రి కొత్తగూడెం", "भद्राद्री कोठागुडेम"],
-      ["Hanumakonda", "హనుమకొండ", "हनुमाकोंडा"], ["Jagtial", "జగిత్యాల", "जगतियाल"], ["Jangaon", "జనగామ", "जनगांव"],
-      ["Jayashankar Bhupalpally", "జయశంకర్ భూపాలపల్లి", "जयशंकर भूपालपल्ली"], ["Jogulamba Gadwal", "జోగులాంబ గద్వాల", "जोगुलांबा गडवाल"],
-      ["Kamareddy", "కామారెడ్డి", "कामारेड्डी"], ["Kumuram Bheem", "కుమురం భీం", "कुमुरम भीम"],
-      ["Mahabubabad", "మహబూబాబాద్", "महबूबाबाद"], ["Mahabubnagar", "మహబూబ్‌నగర్", "महबूबनगर"],
-      ["Mancherial", "మంచిర్యాల", "मंचेरियल"], ["Medak", "మెదక్", "मेडक"], ["Mulugu", "ములుగు", "मुलुगु"],
-      ["Nagarkurnool", "నాగర్‌కర్నూల్", "नगरकुरनूल"], ["Narayanpet", "నారాయణపేట", "नारायणपेट"],
-      ["Nirmal", "నిర్మల్", "निर्मल"], ["Peddapalli", "పెద్దపల్లి", "पेद्दापल्ली"],
-      ["Rajanna Sircilla", "రాజన్న సిరిసిల్ల", "राजन्ना सिरसिल्ला"], ["Sangareddy", "సంగారెడ్డి", "संगारेड्डी"],
-      ["Suryapet", "సూర్యాపేట", "सूर्यापेट"], ["Vikarabad", "వికారాబాద్", "विकाराबाद"],
-      ["Wanaparthy", "వనపర్తి", "वानापर्थी"], ["Yadadri Bhuvanagiri", "యాదాద్రి భువనగిరి", "यादाद्रि भुवनगिरि"]
-    ];
-    const foundLocation = locationTerms.find(([name, ...terms]) => [name, ...terms].some((term) => spoken.includes(term.toLowerCase())));
-    if (foundLocation) $("location").value = foundLocation[0];
-    showToast(spoken);
-  };
-  recognition.onerror = () => showToast(t("voiceError"));
-  recognition.onend = () => { button.classList.remove("listening"); button.querySelector("span:last-child").textContent = t("voice"); };
-  recognition.start();
-}
-
-$("search-form").addEventListener("submit", compare);
-$("language").addEventListener("change", (event) => setLanguage(event.target.value));
-$("refresh-button").addEventListener("click", refreshPrices);
-$("voice-button").addEventListener("click", startVoice);
-loadLocations();
-
-
-
-// Demo login gate. Connect a real authentication provider before accepting real accounts.
-const onboardingGate = $("onboarding-gate");
-const loginForm = $("login-form");
-if (sessionStorage.getItem("mandimitra-onboarding-complete") === "yes") onboardingGate.hidden = true;
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const identity = $("login-identity").value.trim();
-  const password = $("login-password").value;
-  const error = $("login-error");
-  if (!identity || !password) {
-    error.hidden = false;
-    return;
-  }
-  error.hidden = true;
-  loginForm.hidden = true;
-  $("language-onboarding").hidden = false;
-});
-$("enter-app").addEventListener("click", () => {
-  setLanguage($("onboarding-language").value);
-  $("language").value = $("onboarding-language").value;
-  sessionStorage.setItem("mandimitra-onboarding-complete", "yes");
-  onboardingGate.hidden = true;
-});
-
-
-// Broad produce suggestions; prices are shown only when matching market records exist.
-const produceCatalogue = [
-"Tomato","Onion","Potato","Brinjal","Eggplant","Okra","Ladies finger","Cabbage","Cauliflower","Carrot","Radish","Beetroot","Cucumber","Bottle gourd","Bitter gourd","Ridge gourd","Sponge gourd","Snake gourd","Ash gourd","Pumpkin","Drumstick","Cluster beans","Beans","Green peas","Capsicum","Bell pepper","Green chilli","Red chilli","Spinach","Amaranth","Coriander leaves","Mint","Curry leaves","Fenugreek leaves","Methi","Garlic","Ginger","Sweet potato","Tapioca","Yam","Elephant yam","Colocasia","Broccoli","Lettuce","Mushroom","Raw banana","Banana","Mango","Raw mango","Apple","Orange","Sweet lime","Mosambi","Lemon","Grapes","Guava","Papaya","Pomegranate","Watermelon","Muskmelon","Pineapple","Jackfruit","Sapota","Chikoo","Custard apple","Pear","Peach","Plum","Strawberry","Dragon fruit","Coconut","Amla","Dates","Kiwi","Litchi","Lychee","Sweet corn","Corn","Pointed gourd","Parwal","Chow chow","Turnip","Spring onion"];
-const catalogueNode = $("produce-options");
-if (catalogueNode) {
-  produceCatalogue.forEach(name => catalogueNode.appendChild(new Option(name, name)));
-  // Add every commodity currently found in the official government price cache.
-  fetch("/api/official-commodities")
-    .then(response => response.ok ? response.json() : Promise.reject(new Error("Official commodity list unavailable")))
-    .then(data => (data.commodities || []).forEach(item => {
-      const exists = Array.from(catalogueNode.options).some(option =>
-        option.value.toLowerCase() === String(item.name).toLowerCase());
-      if (!exists) catalogueNode.appendChild(new Option(item.name, item.name));
-    }))
-    .catch(() => { /* Static catalogue remains usable if the official cache is empty. */ });
-}
-
-let sharedCoordinates = null;
-const locationButton = $("share-location-button");
-if (locationButton) locationButton.addEventListener("click", () => {
-  const status = $("location-permission-status");
-  if (!navigator.geolocation) { status.textContent = "Location is not supported by this browser. You can continue using the village/district selector."; return; }
-  status.textContent = "Waiting for your permission…";
-  navigator.geolocation.getCurrentPosition((position) => {
-    sharedCoordinates = {lat: position.coords.latitude, lon: position.coords.longitude};
-    window.mandiMitraCoordinates = sharedCoordinates;
-    status.textContent = "Location access granted for this session. It will be used to estimate distance to listed mandis.";
-    locationButton.textContent = "Location enabled";
-  }, (error) => {
-    status.textContent = error.code === 1 ? "Location permission was denied. You can still enter your village or district manually." : "Could not get your location. Please enter your village or district manually.";
-  }, {enableHighAccuracy:false, timeout:12000, maximumAge:300000});
-});
+    const me = await api("/api/me"); Auth.set(Auth.token, me);
+    [opts, hist] = [await api("/api/options"), await api("/api/history")];
+    $("loc").innerHTML = opts.locations.map((l) => `<option>${l}</option>`).join("");
+    $("loc").value = opts.locations.includes(me.district) ? me.district : "Medchal";
+    initLang(); onLang();
+  } catch (e) { fail(e); }
+})();
