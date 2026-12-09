@@ -3,7 +3,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
-const FILE = process.env.USERS_FILE || path.join(__dirname, "users.json");
+const FILE = process.env.USERS_FILE || (process.env.VERCEL ? path.join("/tmp", "mandimitra-users.json") : path.join(__dirname, "users.json"));
 const SECRET = process.env.AUTH_SECRET || "dev-secret-change-me"; // set AUTH_SECRET in real use
 const DAY = 864e5;
 
@@ -63,3 +63,4 @@ function addHistory(phone, entry) {
 }
 
 module.exports = { HttpError, register, login, userFromToken, addHistory, pub };
+
